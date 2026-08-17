@@ -1,29 +1,52 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 # Pao-shop
 
 # Proyecto de tienda virtual con catalogo , pedidos y carrito de compras
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+=======
+# Pao Shop
+>>>>>>> 9c3bf05 (chore: inicio configuracion proyecto)
 
-## Getting Started
+## Descripción
 
-First, run the development server:
+Pao Shop es un proyecto de tienda en línea desarrollado para practicar y aplicar conceptos de desarrollo web.
+
+## Cómo iniciar el proyecto
+
+### 1. Clonar el repositorio
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+```
+
+### 2. Entrar a la carpeta del proyecto
+
+```bash
+cd ./Pao-shop
+```
+
+### 3. Instalar las dependencias
+
+```bash
+npm install
+```
+
+Este comando instala todos los módulos y dependencias necesarios para ejecutar el proyecto.
+
+### 4. Iniciar el servidor de desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Después de ejecutar el comando, abre en el navegador la dirección que aparece en la terminal para visualizar el proyecto.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tecnologías
 
+<<<<<<< HEAD
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
@@ -42,3 +65,8 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
 > > > > > > > 2c1d6cc (Initial commit from Create Next App)
+=======
+- Next.js
+- Tailwind CSS
+- TypeScript
+>>>>>>> 9c3bf05 (chore: inicio configuracion proyecto)
