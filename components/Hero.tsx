@@ -42,7 +42,7 @@ export default function Hero() {
         alt="Colección Pao Shop"
         fill
         priority
-        className="object-cover object-center"
+        className="object-cover object-center opacity-60 transition-all"
         sizes="100vw"
       />
 
@@ -62,7 +62,7 @@ export default function Hero() {
             <span className="font-serif italic">{slide.highlight}</span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-lg text-sm text-white/90 sm:text-base">
+          <p className="mx-auto mt-7 max-w-lg text-sm text-white sm:text-base">
             {slide.description}
           </p>
 

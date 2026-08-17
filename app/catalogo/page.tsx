@@ -1,7 +1,9 @@
+import Catalog from "@/components/catalogo/Catalogo";
+
 export default function CatalogoPage() {
   return (
-    <div>
-      <h1>Catalogo Page</h1>
+    <div className="bg-white">
+      <Catalog />
     </div>
   );
 }
