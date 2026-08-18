@@ -1,10 +1,12 @@
 "use client";
 
-import { HeartIcon, SearchIcon } from "@primer/octicons-react";
+import { HeartIcon } from "@primer/octicons-react";
 import { Handbag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+import { useShop } from "@/context/ShopContext";
 
 const navigation = [
   {
@@ -32,9 +34,12 @@ const navigation = [
 export default function Header() {
   const pathname = usePathname();
 
+  const { favorites, cartCount } = useShop();
+
   return (
     <header className="h-17 border-b border-gray-100 bg-white">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+        {/* LOGO */}
         <Link href="/">
           <Image
             src="/images/Logo.png"
@@ -44,6 +49,7 @@ export default function Header() {
           />
         </Link>
 
+        {/* NAV */}
         <nav className="hidden items-center gap-8 md:flex">
           {navigation.map((item) => {
             const isActive = pathname === item.href;
@@ -68,17 +74,28 @@ export default function Header() {
           })}
         </nav>
 
+        {/* ICONOS */}
         <div className="flex items-center gap-5 text-purple-900">
-          <button aria-label="Buscar">
-            <SearchIcon />
-          </button>
-
-          <button aria-label="Cuenta">
+          {/* FAVORITOS */}
+          <Link href="/favoritos" aria-label="Favoritos" className="relative">
             <HeartIcon />
-          </button>
 
-          <Link href="/carrito" aria-label="Carrito">
+            {favorites.length > 0 && (
+              <span className="absolute -right-3 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#72246c] px-1 text-[10px] font-semibold text-white">
+                {favorites.length}
+              </span>
+            )}
+          </Link>
+
+          {/* CARRITO */}
+          <Link href="/carrito" aria-label="Carrito" className="relative">
             <Handbag size={18} />
+
+            {cartCount > 0 && (
+              <span className="absolute -right-3 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#72246c] px-1 text-[10px] font-semibold text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
         </div>
       </div>

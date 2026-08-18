@@ -1,8 +1,9 @@
 import { SlidersHorizontal } from "lucide-react";
 import ProductCard from "../products/ProductCard";
+import { Producto } from "@/data/interface/Products";
 
 interface Props {
-  products: any[];
+  products: Producto[];
   clearFilters: () => void;
 }
 

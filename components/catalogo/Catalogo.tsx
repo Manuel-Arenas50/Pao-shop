@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { products } from "@/data/products";
 
+import type { Category, Color, Size } from "@/data/interface/Products";
+
 import Filters from "./Filters";
 import MobileFilters from "./MobileFilters";
 import CatalogHero from "./CatalogoHero";
@@ -10,7 +12,7 @@ import CatalogSearch from "./CatalogoSearch";
 import CatalogToolbar from "./CatalogoToolbar";
 import ProductGrid from "./ProductGrid";
 
-const categories = [
+const categories: (Category | "Todos")[] = [
   "Todos",
   "Vestidos",
   "Blusas",
@@ -20,60 +22,121 @@ const categories = [
   "Accesorios",
 ];
 
-const sizes = ["XS", "S", "M", "L", "XL"];
+const sizes: Size[] = ["XS", "S", "M", "L", "XL"];
 
-const colors = [
-  { name: "Lavanda", value: "bg-purple-300" },
-  { name: "Blanco", value: "bg-white border" },
-  { name: "Negro", value: "bg-black" },
-  { name: "Rosa", value: "bg-pink-300" },
-  { name: "Azul", value: "bg-blue-400" },
+const colors: {
+  name: Color;
+  value: string;
+}[] = [
+  {
+    name: "Lavanda",
+    value: "bg-purple-300",
+  },
+  {
+    name: "Blanco",
+    value: "bg-white border",
+  },
+  {
+    name: "Negro",
+    value: "bg-black",
+  },
+  {
+    name: "Rosa",
+    value: "bg-pink-300",
+  },
+  {
+    name: "Azul",
+    value: "bg-blue-400",
+  },
+  {
+    name: "Amarillo",
+    value: "bg-yellow-300",
+  },
 ];
 
+type SortOption = "featured" | "price-low" | "price-high" | "name";
+
+interface Filtros {
+  category: Category | "Todos";
+  size: Size | "";
+  color: Color | "";
+  minPrice: number | "";
+  maxPrice: number | "";
+  search: string;
+  sort: SortOption;
+}
+
 export default function Catalog() {
-  const [category, setCategory] = useState("Todos");
-  const [selectedSize, setSelectedSize] = useState("");
-  const [selectedColor, setSelectedColor] = useState("");
-  const [search, setSearch] = useState("");
-  const [sort, setSort] = useState("featured");
+  const [filters, setFilters] = useState<Filtros>({
+    category: "Todos",
+    size: "",
+    color: "",
+    minPrice: "",
+    maxPrice: "",
+    search: "",
+    sort: "featured",
+  });
+
   const [mobileFilters, setMobileFilters] = useState(false);
 
   const filteredProducts = useMemo(() => {
-    let result = [...products];
+    const minPrice = filters.minPrice === "" ? 0 : filters.minPrice;
 
-    if (category !== "Todos") {
-      result = result.filter((product) => product.category === category);
-    }
+    const maxPrice = filters.maxPrice === "" ? Infinity : filters.maxPrice;
 
-    if (search.trim()) {
-      const query = search.toLowerCase();
+    let result = products.filter((product) => {
+      const matchesCategory =
+        filters.category === "Todos" || product.category === filters.category;
 
-      result = result.filter((product) =>
-        product.name.toLowerCase().includes(query),
+      const matchesSize =
+        filters.size === "" || product.sizes.includes(filters.size);
+
+      const matchesColor =
+        filters.color === "" || product.colors.includes(filters.color);
+
+      const matchesPrice =
+        product.price >= minPrice && product.price <= maxPrice;
+
+      const matchesSearch =
+        filters.search.trim() === "" ||
+        product.name
+          .toLowerCase()
+          .includes(filters.search.toLowerCase().trim());
+
+      return (
+        matchesCategory &&
+        matchesSize &&
+        matchesColor &&
+        matchesPrice &&
+        matchesSearch
       );
-    }
+    });
 
-    if (sort === "price-low") {
+    if (filters.sort === "price-low") {
       result.sort((a, b) => a.price - b.price);
     }
 
-    if (sort === "price-high") {
+    if (filters.sort === "price-high") {
       result.sort((a, b) => b.price - a.price);
     }
 
-    if (sort === "name") {
+    if (filters.sort === "name") {
       result.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     return result;
-  }, [category, search, sort]);
+  }, [filters]);
 
   const clearFilters = () => {
-    setCategory("Todos");
-    setSelectedSize("");
-    setSelectedColor("");
-    setSearch("");
-    setSort("featured");
+    setFilters({
+      category: "Todos",
+      size: "",
+      color: "",
+      minPrice: "",
+      maxPrice: "",
+      search: "",
+      sort: "featured",
+    });
   };
 
   return (
@@ -82,20 +145,21 @@ export default function Catalog() {
 
       <section className="mx-auto max-w-7xl px-6 py-10">
         <CatalogSearch
-          search={search}
-          setSearch={setSearch}
+          search={filters.search}
+          setSearch={(value) =>
+            setFilters((prev) => ({
+              ...prev,
+              search: value,
+            }))
+          }
           openFilters={() => setMobileFilters(true)}
         />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[230px_1fr]">
           <aside className="hidden lg:block">
             <Filters
-              category={category}
-              setCategory={setCategory}
-              selectedSize={selectedSize}
-              setSelectedSize={setSelectedSize}
-              selectedColor={selectedColor}
-              setSelectedColor={setSelectedColor}
+              filters={filters}
+              setFilters={setFilters}
               clearFilters={clearFilters}
               categories={categories}
               sizes={sizes}
@@ -106,8 +170,13 @@ export default function Catalog() {
           <div>
             <CatalogToolbar
               productCount={filteredProducts.length}
-              sort={sort}
-              setSort={setSort}
+              sort={filters.sort}
+              setSort={(value) =>
+                setFilters((prev) => ({
+                  ...prev,
+                  sort: value,
+                }))
+              }
             />
 
             <ProductGrid
@@ -121,12 +190,8 @@ export default function Catalog() {
       <MobileFilters
         open={mobileFilters}
         close={() => setMobileFilters(false)}
-        category={category}
-        setCategory={setCategory}
-        selectedSize={selectedSize}
-        setSelectedSize={setSelectedSize}
-        selectedColor={selectedColor}
-        setSelectedColor={setSelectedColor}
+        filters={filters}
+        setFilters={setFilters}
         clearFilters={clearFilters}
         categories={categories}
         sizes={sizes}

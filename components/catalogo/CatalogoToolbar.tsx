@@ -1,9 +1,11 @@
 import { ChevronDown } from "lucide-react";
 
+type SortOption = "featured" | "price-low" | "price-high" | "name";
+
 interface Props {
   productCount: number;
-  sort: string;
-  setSort: (value: string) => void;
+  sort: SortOption;
+  setSort: (value: SortOption) => void;
 }
 
 export default function CatalogToolbar({ productCount, sort, setSort }: Props) {
@@ -17,12 +19,15 @@ export default function CatalogToolbar({ productCount, sort, setSort }: Props) {
       <div className="relative">
         <select
           value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="appearance-none border-none bg-transparent py-2 pl-3 pr-8 text-sm text-gray-700 outline-none"
+          onChange={(event) => setSort(event.target.value as SortOption)}
+          className="cursor-pointer appearance-none border-none bg-transparent py-2 pl-3 pr-8 text-sm text-gray-700 outline-none"
         >
           <option value="featured">Destacados</option>
+
           <option value="price-low">Precio: menor a mayor</option>
+
           <option value="price-high">Precio: mayor a menor</option>
+
           <option value="name">Nombre</option>
         </select>
 

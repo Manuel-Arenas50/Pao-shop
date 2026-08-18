@@ -1,16 +1,28 @@
+"use client";
+
 import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
 
-type Product = {
-  id: number;
-  name: string;
-  slug: string;
-  price: number;
-  category: string;
-  image: string;
-};
+import type { Producto } from "@/data/interface/Products";
+import { useShop } from "@/context/ShopContext";
 
-export default function ProductCard({ product }: { product: Product }) {
+interface ProductCardProps {
+  product: Producto;
+}
+
+export default function ProductCard({ product }: ProductCardProps) {
+  const { addToCart, toggleFavorite, isFavorite } = useShop();
+
+  const favorite = isFavorite(product.id);
+
+  const handleFavorite = () => {
+    toggleFavorite(product);
+  };
+
+  const handleAddToCart = () => {
+    addToCart(product, product.sizes[0], product.colors[0], 1);
+  };
+
   return (
     <article className="group">
       <div className="relative overflow-hidden bg-[#f5f1f5]">
@@ -22,14 +34,24 @@ export default function ProductCard({ product }: { product: Product }) {
           />
         </Link>
 
+        {/* FAVORITO */}
         <button
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-700 shadow-sm transition hover:text-[#72246c]"
-          aria-label="Agregar a favoritos"
+          type="button"
+          onClick={handleFavorite}
+          className={`absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition ${
+            favorite ? "text-[#72246c]" : "text-gray-700 hover:text-[#72246c]"
+          }`}
+          aria-label={favorite ? "Quitar de favoritos" : "Agregar a favoritos"}
         >
-          <Heart size={18} />
+          <Heart size={18} fill={favorite ? "currentColor" : "none"} />
         </button>
 
-        <button className="absolute bottom-4 left-4 right-4 flex items-center justify-center gap-2 bg-[#72246c] py-3 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100">
+        {/* CARRITO */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="absolute bottom-4 left-4 right-4 flex items-center justify-center gap-2 bg-[#72246c] py-3 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100 hover:bg-[#5f1d5a]"
+        >
           <ShoppingBag size={17} />
           Agregar al carrito
         </button>
